@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme Variables */
+:root {
+  --tangerine: #f97316;
+  --sunshine: #facc15;
+  --cocoa: #3a2418;
+  --cream: #fff8eb;
+
+  --gradient-hero: linear-gradient(
+    158deg,
+    var(--tangerine) 0%,
+    var(--tangerine) 44%,
+    var(--sunshine) 44.3%,
+    var(--sunshine) 100%
+  );
+
+  --shadow-card: 0 12px 32px -14px rgba(58, 36, 24, 0.28);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    @apply bg-[#FFF8EB] text-[#2D1C14];
+    font-family: "Fredoka", system-ui, -apple-system, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  .hero-band {
+    background: var(--gradient-hero);
+    box-shadow: var(--shadow-card);
+  }
+
+  .sticker {
+    border: 3px solid #3a2418;
+    box-shadow: 6px 6px 0 #3a2418;
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px #3a2418;
+  }
+
+  .pattern-arcs {
+    background-image: repeating-radial-gradient(
+      circle at 20% 110%,
+      rgba(58, 36, 24, 0.1) 0 2px,
+      transparent 2px 22px
+    );
+  }
+
+  .pattern-rays {
+    background-image: repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(255, 255, 255, 0.34) 0deg 7deg,
+      transparent 7deg 14deg
+    );
+  }
+
+  .pattern-grid {
+    background-image:
+      repeating-linear-gradient(
+        to right,
+        rgba(58, 36, 24, 0.08) 0 2px,
+        transparent 2px 26px
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        rgba(58, 36, 24, 0.08) 0 2px,
+        transparent 2px 26px
+      );
+  }
+
+  .pattern-stripes {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.34) 0 8px,
+      transparent 8px 20px
+    );
+  }
+}
+
+/* Marquee Animations */
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 28s linear infinite;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 30s linear infinite;
+}
+
+.marquee-paused {
+  animation-play-state: paused !important;
+}
+
+.marquee-group:hover .marquee-track-left,
+.marquee-group:hover .marquee-track-right {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-33.333%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-33.333%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Expressive Display Headlines */
+.cartoon-title {
+  font-family: "Luckiest Guy", cursive;
+  color: #fff8ec;
+  -webkit-text-stroke: 3px #3a2418;
+  text-shadow:
+    4px 4px 0 #3a2418,
+    6px 6px 10px rgba(58, 36, 24, 0.22);
+  letter-spacing: 2px;
+  line-height: 0.96;
+}
+
+@media (max-width: 768px) {
+  .cartoon-title {
+    -webkit-text-stroke: 2px #3a2418;
+    text-shadow: 3px 3px 0 #3a2418;
+    letter-spacing: 1px;
+  }
+}
+
+.memories-title {
+  font-family: "Luckiest Guy", cursive;
+  color: #ffffff;
+  -webkit-text-stroke: 3px #000000;
+  text-shadow: 4px 4px 0 #000000;
+  letter-spacing: 2px;
+  line-height: 1.02;
+}
+
+@media (max-width: 768px) {
+  .memories-title {
+    -webkit-text-stroke: 2px #000000;
+    text-shadow: 3px 3px 0 #000000;
+    letter-spacing: 1px;
+  }
+}
+
+.cold-title {
+  font-family: "Luckiest Guy", cursive;
+  text-transform: uppercase;
+  color: #fff8ec;
+  -webkit-text-stroke: 3px #3a2418;
+  text-shadow: 5px 5px 0 #3a2418;
+  letter-spacing: 0.01em;
+  line-height: 0.94;
+  display: inline-block;
+}
+
+@media (max-width: 1024px) {
+  .cold-title {
+    -webkit-text-stroke: 2.5px #3a2418;
+    text-shadow: 4px 4px 0 #3a2418;
+  }
+}
+
+@media (max-width: 768px) {
+  .cold-title {
+    -webkit-text-stroke: 2px #3a2418;
+    text-shadow: 3px 3px 0 #3a2418;
+    line-height: 0.98;
+  }
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track-left,
+  .marquee-track-right {
+    animation: none;
+  }
+}
