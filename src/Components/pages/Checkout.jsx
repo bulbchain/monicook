@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, CheckCircle2, MessageCircle, ShoppingBag } from "lucide-react";
 import { useCart } from "../../context/CartContext";
-import { WHATSAPP_NUMBER } from "../../data/flavors";
+import { WHATSAPP_NUMBER, calculateOrderTotals } from "../../data/flavors";
 
 export default function Checkout() {
   const navigate = useNavigate();
@@ -16,9 +16,10 @@ export default function Checkout() {
   });
   const [orderSent, setOrderSent] = useState(false);
 
-  const shipping = cart.length === 0 || subtotal >= 999 ? 0 : 99;
-  const tax = subtotal * 0.05;
-  const total = subtotal + shipping + tax;
+  const { shipping, tax, total } = calculateOrderTotals(
+    subtotal,
+    cart.length > 0
+  );
 
   const updateField = (field) => (e) => {
     setForm((prev) => ({ ...prev, [field]: e.target.value }));

@@ -12,7 +12,7 @@ const shapes = [
   "rounded-full",
 ];
 
-const marqueeItems = flavors.slice(0, 6).map((cookie, idx) => ({
+const marqueeItems = flavors.slice(6).map((cookie, idx) => ({
   slug: cookie.slug,
   img: cookie.image,
   name: cookie.name,
@@ -71,7 +71,7 @@ export default function ExoticFlavor() {
         </div>
       </div>
 
-      <div className="marquee-group mt-10 space-y-8">
+      <div className="marquee-group marquee-fade mt-10 space-y-8">
         <Marquee
           direction={reversed ? "right" : "left"}
           paused={paused}

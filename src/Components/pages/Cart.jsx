@@ -8,19 +8,15 @@ import {
   Gift,
 } from "lucide-react";
 import { useCart } from "../../context/CartContext";
+import { calculateOrderTotals } from "../../data/flavors";
 import { CookieSketch } from "../CookieSketches";
-
-const FREE_SHIPPING_THRESHOLD = 999;
 
 export default function Cart() {
   const navigate = useNavigate();
   const { cart, subtotal, increaseQty, decreaseQty, removeItem } = useCart();
 
-  const shipping = cart.length === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : 99;
-  const remainingForFree = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
-  const progressPct = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
-  const tax = subtotal * 0.05;
-  const total = subtotal + shipping + tax;
+  const { shipping, remainingForFree, progressPct, tax, total } =
+    calculateOrderTotals(subtotal, cart.length > 0);
 
   return (
     <main className="min-h-screen bg-[#FFF8EB] pt-24 pb-16">

@@ -24,7 +24,7 @@ export default function Memories() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto w-full max-w-[560px] overflow-hidden rounded-[28px] border-[4px] border-black bg-[#FFC714] shadow-[8px_8px_0_#000]"
+          className="mx-auto w-full max-w-[560px] overflow-hidden rounded-[28px] border-[4px] border-[#3A2418] bg-[#FACC15] shadow-[8px_8px_0_#3A2418]"
         >
           <img
             src="/assets/aistudio/Joyful_Cookie_Sunburst_Collage_fc3f77a0.png"
@@ -48,7 +48,7 @@ export default function Memories() {
               <motion.span
                 whileHover={{ rotate: 18, scale: 1.08 }}
                 transition={{ type: "spring", stiffness: 300 }}
-                className="inline-flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border-[3.5px] border-black bg-[#FFC714] p-0.5 shadow-[3px_3px_0_#000] sm:h-14 sm:w-14"
+                className="inline-flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border-[3.5px] border-[#3A2418] bg-[#FACC15] p-0.5 shadow-[3px_3px_0_#3A2418] sm:h-14 sm:w-14"
               >
                 <img
                   src={badgeCookie.image}
@@ -75,7 +75,7 @@ export default function Memories() {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
               to="/flavors"
-              className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full border-[3px] border-black bg-white px-7 py-3.5 text-sm font-black uppercase tracking-wide text-black shadow-[4px_4px_0_#000] transition-all hover:-translate-y-0.5 hover:bg-[#FFC714] hover:shadow-[6px_6px_0_#000]"
+              className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full border-[3px] border-[#3A2418] bg-white px-7 py-3.5 text-sm font-black uppercase tracking-wide text-[#3A2418] shadow-[4px_4px_0_#3A2418] transition-all hover:-translate-y-0.5 hover:bg-[#FACC15] hover:shadow-[6px_6px_0_#3A2418]"
             >
               Explore Cookies
               <ChevronRight
@@ -88,7 +88,7 @@ export default function Memories() {
             <button
               type="button"
               onClick={() => setShopsOpen(true)}
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border-[3px] border-black bg-white px-6 py-3.5 text-sm font-black uppercase tracking-wide text-black shadow-[4px_4px_0_#000] transition-all hover:-translate-y-0.5 hover:bg-[#FFC714] hover:shadow-[6px_6px_0_#000]"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border-[3px] border-[#3A2418] bg-white px-6 py-3.5 text-sm font-black uppercase tracking-wide text-[#3A2418] shadow-[4px_4px_0_#3A2418] transition-all hover:-translate-y-0.5 hover:bg-[#FACC15] hover:shadow-[6px_6px_0_#3A2418]"
             >
               <MapPin size={17} strokeWidth={2.5} />
               Find Shops

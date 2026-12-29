@@ -1,5 +1,6 @@
 import heroCookieStack from "../assets/images/hero_cookie_stack_1798468831431.jpg";
 import chocChunkImg from "../assets/images/bitten-cookie.png";
+import espressoMochaImg from "../assets/images/cookie_choc_chunk_1798468832112.jpg";
 import redVelvetImg from "../assets/images/cookie_red_velvet_1798468833207.jpg";
 import matchaPistachioImg from "../assets/images/cookie_matcha_pistachio_1798468833255.jpg";
 import biscoffCaramelImg from "../assets/images/cookie_biscoff_caramel_1798468834347.jpg";
@@ -7,8 +8,27 @@ import bakeryLifestyleImg from "../assets/images/cookie_lifestyle_editorial_1798
 import ragiChocImg from "../assets/images/cookie_ragi_choc_1798470107274.jpg";
 import jowarAlmondImg from "../assets/images/cookie_jowar_almond_1798470107732.jpg";
 import heroPullCookieStack from "../assets/images/hero_pull_cookie_stack_1798484111098.jpg";
+import doubleFudgeImg from "../assets/images/cookie_double_fudge_1798565453684.jpg";
+import honeyOatImg from "../assets/images/cookie_honey_oat_1798565455303.jpg";
+import bajraSesameImg from "../assets/images/cookie_bajra_sesame_1798565454394.jpg";
+import ragiOatSeedImg from "../assets/images/cookie_ragi_oat_seed_1798565455737.jpg";
+import hazelnutStuffedImg from "../assets/images/cookie_hazelnut_stuffed_1798565455299.jpg";
+import pbCrunchImg from "../assets/images/cookie_pb_crunch_1798565455355.jpg";
 
 export const WHATSAPP_NUMBER = "918643018008";
+
+export const FREE_SHIPPING_THRESHOLD = 999;
+export const SHIPPING_FEE = 99;
+export const TAX_RATE = 0.05;
+
+export function calculateOrderTotals(subtotal, hasItems) {
+  const shipping = !hasItems || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+  const remainingForFree = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+  const progressPct = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+  const tax = subtotal * TAX_RATE;
+  const total = subtotal + shipping + tax;
+  return { shipping, remainingForFree, progressPct, tax, total };
+}
 
 export const HERO_MEDIA = {
   stack: heroCookieStack,
@@ -125,7 +145,7 @@ export const flavors = [
     slug: "midnight-double-fudge",
     name: "Double Fudge Melt",
     price: 189,
-    image: chocChunkImg,
+    image: doubleFudgeImg,
     description:
       "Rich Dutch-process cocoa cookie with dark and milk chocolate chunks that stay fudge-soft right to the center.",
     category: "Chocolate",
@@ -144,7 +164,7 @@ export const flavors = [
     slug: "honey-oat-crunch",
     name: "Honey Oat Chonk",
     price: 169,
-    image: biscoffCaramelImg,
+    image: honeyOatImg,
     description:
       "Toasted rolled oats, wildflower honey glaze, brown butter crisp edges, and chewy golden caramelized center.",
     category: "Classic",
@@ -163,7 +183,7 @@ export const flavors = [
     slug: "espresso-mocha-chunk",
     name: "Espresso Mocha",
     price: 199,
-    image: chocChunkImg,
+    image: espressoMochaImg,
     description:
       "Cold-brew espresso infused butter dough studded with bittersweet espresso chips and dark cocoa nibs.",
     category: "Chocolate",
@@ -182,7 +202,7 @@ export const flavors = [
     slug: "salted-peanut-caramel",
     name: "Honey PB Crunch",
     price: 195,
-    image: biscoffCaramelImg,
+    image: pbCrunchImg,
     description:
       "House-churned roasted peanut butter dough rippled with buttery toffee shards and a pinch of flaky salt.",
     category: "Nutty",
@@ -258,7 +278,7 @@ export const flavors = [
     slug: "nutella-stuffed-velvet",
     name: "Hazelnut Stuffed",
     price: 219,
-    image: redVelvetImg,
+    image: hazelnutStuffedImg,
     description:
       "Tender cocoa-kissed velvet shell packed generously with a molten roasted hazelnut chocolate core.",
     category: "Stuffed",
@@ -317,11 +337,11 @@ export const flavors = [
     slug: "bajra-honey-sesame",
     name: "Bajra Honey Sesame",
     price: 179,
-    image: jowarAlmondImg,
+    image: bajraSesameImg,
     description:
       "Earthy pearl millet (bajra) baked fresh after you order with raw wildflower honey, toasted sesame seeds, and real cultured butter.",
     category: "Millet",
-    color: "#FDE68A",
+    color: "#F6E2A8",
     badge: "Freshly Baked",
     size: "120g Wholesome Cookie",
     grainNote: "Bajra · Wild Honey",
@@ -337,7 +357,7 @@ export const flavors = [
     slug: "ragi-oats-seed-crunch",
     name: "Ragi Oat Seed",
     price: 199,
-    image: ragiChocImg,
+    image: ragiOatSeedImg,
     description:
       "Hearty ragi and rolled oats folded with roasted flax, pumpkin seeds, dark cocoa nibs, and jaggery—zero artificial flavors.",
     category: "Millet",

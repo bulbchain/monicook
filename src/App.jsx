@@ -7,6 +7,7 @@ import BoxBuilder from "./Components/pages/BoxBuilder";
 import Cart from "./Components/pages/Cart";
 import Checkout from "./Components/pages/Checkout";
 import Header from "./Components/Header";
+import Footer from "./Components/Footer";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -21,18 +22,23 @@ function ScrollToTop() {
 function App() {
   return (
     <Router>
-      <ScrollToTop />
-      <Header />
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/products" element={<Flavors />} />
-        <Route path="/flavors/:slug" element={<FlavorDetails />} />
-        <Route path="/flavors" element={<Flavors />} />
-        <Route path="/box-builder" element={<BoxBuilder />} />
-        <Route path="/cart" element={<Cart />} />
-        <Route path="/checkout" element={<Checkout />} />
-        <Route path="/shop" element={<Flavors />} />
-      </Routes>
+      <div className="flex min-h-screen flex-col bg-[#FFF8EB]">
+        <ScrollToTop />
+        <Header />
+        <div className="flex-1">
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/products" element={<Flavors />} />
+            <Route path="/flavors/:slug" element={<FlavorDetails />} />
+            <Route path="/flavors" element={<Flavors />} />
+            <Route path="/box-builder" element={<BoxBuilder />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/shop" element={<Flavors />} />
+          </Routes>
+        </div>
+        <Footer />
+      </div>
     </Router>
   );
 }

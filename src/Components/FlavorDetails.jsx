@@ -1,6 +1,6 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, Check, Flame, Plus, ShoppingBag } from "lucide-react";
+import { ArrowLeft, Check, Flame, Gift, Plus, ShoppingBag } from "lucide-react";
 import { useState } from "react";
 import { getFlavorBySlug, getRelatedFlavors } from "../data/flavors";
 import { useCart } from "../context/CartContext";
@@ -196,6 +196,17 @@ export default function FlavorDetails() {
                 View Cart
               </Link>
             </div>
+
+            <Link
+              to="/box-builder"
+              className="mt-4 inline-flex w-fit items-center gap-2 rounded-2xl border-2 border-[#3A2418]/20 bg-[#FACC15]/35 px-4 py-2.5 text-xs font-bold text-[#3A2418] transition hover:border-[#3A2418] hover:bg-[#FACC15]/60 sm:text-sm"
+            >
+              <Gift size={16} className="shrink-0 text-[#F97316]" />
+              <span>
+                Mix into a Custom Box &amp; save up to{" "}
+                <span className="text-[#F97316]">20% off</span> →
+              </span>
+            </Link>
           </motion.div>
         </div>
 

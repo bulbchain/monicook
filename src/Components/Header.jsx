@@ -24,8 +24,8 @@ export default function Header() {
 
   const navItems = [
     { name: "Cookies", href: "/flavors", dropdown: true },
+    { name: "Millet Range", href: "/flavors?category=Millet" },
     { name: "Box Builder", href: "/box-builder" },
-    { name: "Cart", href: "/cart" },
   ];
 
   const featuredCookies = flavorList.slice(0, 6);
@@ -129,7 +129,7 @@ export default function Header() {
                       onClick={() => setHovered(null)}
                       className="mt-1 flex items-center justify-between rounded-xl border-t border-[#3A2418]/10 px-3 pt-2.5 pb-1 text-xs font-bold uppercase tracking-wide text-[#F97316] hover:text-[#3A2418]"
                     >
-                      View all 16 cookies
+                      View all {flavorList.length} cookies
                       <ChevronRight size={14} />
                     </Link>
                   </motion.div>
@@ -332,6 +332,14 @@ export default function Header() {
                                 {cookie.name}
                               </Link>
                             ))}
+                            <Link
+                              to="/flavors"
+                              onClick={() => setMobileMenuOpen(false)}
+                              className="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-bold uppercase tracking-wide text-[#F97316] hover:bg-[#FFE2B5]"
+                            >
+                              View all {flavorList.length} cookies
+                              <ChevronRight size={14} />
+                            </Link>
                           </motion.div>
                         )}
                       </AnimatePresence>

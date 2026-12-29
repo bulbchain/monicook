@@ -5,7 +5,6 @@ import { HeartCookieSketch, UnderlineSwooshSketch } from "./CookieSketches";
 
 export default function ZigzagHoney() {
   const biscoff = flavors.find((f) => f.slug === "biscoff-caramel-core") || flavors[3];
-  const chonk = flavors.find((f) => f.slug === "sea-salt-choc-chunk") || flavors[0];
   const pistachio = flavors.find((f) => f.slug === "pistachio-matcha-swirl") || flavors[2];
 
   return (
@@ -78,16 +77,16 @@ export default function ZigzagHoney() {
           <div className="flex items-center justify-between gap-3 px-1">
             <div>
               <p className="text-sm font-bold text-[#2D1C14]">
-                Sea Salt &amp; Pistachio
+                Pistachio &amp; Uji Matcha
               </p>
               <p className="text-xs text-[#6B5A4D]">
                 Hand-roasted nuts · Uji matcha
               </p>
             </div>
             <Link
-              to={`/flavors/${chonk.slug}`}
+              to={`/flavors/${pistachio.slug}`}
               className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#3A2418] bg-white text-[#3A2418] transition hover:bg-[#FACC15]"
-              aria-label="View Sea Salt Chonk cookie"
+              aria-label="View Pistachio Matcha cookie"
             >
               <ChevronRight size={18} />
             </Link>

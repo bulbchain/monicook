@@ -49,11 +49,22 @@ export default function FlavorCard({ flavor }) {
           <button
             type="button"
             onClick={handleQuickAdd}
-            aria-label={`Quick add ${flavor.name} to cart`}
-            className="absolute bottom-2.5 right-2.5 z-20 flex h-9 w-9 items-center justify-center rounded-full border-[2.5px] border-[#3A2418] bg-white text-[#3A2418] shadow-[2px_2px_0_#3A2418] transition-all hover:scale-105 hover:bg-[#F97316] hover:text-white"
+            aria-label={
+              added
+                ? `${flavor.name} added to cart`
+                : `Quick add ${flavor.name} to cart`
+            }
+            className={`absolute bottom-2.5 right-2.5 z-20 flex h-9 w-9 items-center justify-center rounded-full border-[2.5px] border-[#3A2418] shadow-[2px_2px_0_#3A2418] transition-all hover:scale-105 ${
+              added
+                ? "bg-[#3A2418] text-white"
+                : "bg-white text-[#3A2418] hover:bg-[#F97316] hover:text-white"
+            }`}
           >
             {added ? <Check size={16} /> : <Plus size={16} />}
           </button>
+          <span className="sr-only" aria-live="polite">
+            {added ? `${flavor.name} added to cart` : ""}
+          </span>
         </div>
 
         <h3 className="mt-3 line-clamp-1 text-center text-sm font-bold text-[#2D1C14] sm:text-[15px]">

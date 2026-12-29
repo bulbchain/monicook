@@ -215,7 +215,7 @@ export default function ReviewsMarquee() {
         </button>
       </div>
 
-      <div className="marquee-group mt-10 space-y-5">
+      <div className="marquee-group marquee-fade mt-10 space-y-5">
         <ReviewRow
           items={REVIEWS_FORWARD}
           direction="forward"

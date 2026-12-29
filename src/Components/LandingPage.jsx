@@ -67,10 +67,10 @@ export default function LandingPage() {
         >
           <div className="grid grid-cols-2 gap-8 text-center md:grid-cols-4">
             {[
-              { number: "12K+", label: "Happy Cookie Lovers" },
-              { number: "48 hrs", label: "Cold Dough Rest" },
+              { number: "2,400+", label: "Verified Orders" },
+              { number: "4.9 / 5", label: "Average Rating" },
               { number: "16", label: "Signature Flavors" },
-              { number: "100%", label: "Real Brown Butter" },
+              { number: "100%", label: "Baked After Order" },
             ].map((stat) => (
               <div key={stat.label}>
                 <p className="font-['Luckiest_Guy'] text-3xl tracking-wide text-[#F97316] tabular-nums sm:text-4xl">
@@ -84,88 +84,6 @@ export default function LandingPage() {
           </div>
         </motion.div>
       </section>
-
-      {/* Footer */}
-      <footer className="mt-10 border-t-[3px] border-[#3A2418] bg-[#3A2418] px-4 py-12 text-[#FFF8EB] sm:px-6">
-        <div className="mx-auto max-w-6xl">
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
-            <div>
-              <p className="font-['Luckiest_Guy'] text-2xl tracking-wider text-[#FACC15]">
-                Monila&apos;s Cookies
-              </p>
-              <p className="mt-2 max-w-xs text-sm leading-6 text-[#FFF8EB]/75">
-                Small-batch cookie house baking thick, gooey happiness fresh
-                every morning.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-sm font-bold text-[#FACC15]">Shop</h3>
-              <ul className="mt-3 space-y-2 text-sm text-[#FFF8EB]/80">
-                <li>
-                  <Link to="/flavors" className="hover:text-white">
-                    All Cookies
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/box-builder" className="hover:text-white">
-                    Build a Box
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/cart" className="hover:text-white">
-                    Your Cart
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="text-sm font-bold text-[#FACC15]">Favorites</h3>
-              <ul className="mt-3 space-y-2 text-sm text-[#FFF8EB]/80">
-                <li>
-                  <Link
-                    to="/flavors/sea-salt-choc-chunk"
-                    className="hover:text-white"
-                  >
-                    Sea Salt Chonk
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/flavors/biscoff-caramel-core"
-                    className="hover:text-white"
-                  >
-                    Biscoff Caramel
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/flavors/pistachio-matcha-swirl"
-                    className="hover:text-white"
-                  >
-                    Pistachio Matcha
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="text-sm font-bold text-[#FACC15]">Bakehouse</h3>
-              <ul className="mt-3 space-y-2 text-sm text-[#FFF8EB]/80">
-                <li>Daily · 9:00 AM – 10:30 PM</li>
-                <li>Free delivery above ₹999</li>
-                <li>Order directly on WhatsApp</li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="mt-10 border-t border-[#FFF8EB]/15 pt-6 text-center text-xs text-[#FFF8EB]/60">
-            &copy; {new Date().getFullYear()} Monila&apos;s Cookies. All
-            rights reserved.
-          </div>
-        </div>
-      </footer>
     </main>
   );
 }

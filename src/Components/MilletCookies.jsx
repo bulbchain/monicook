@@ -33,8 +33,9 @@ export default function MilletCookies() {
           <div>
             <div className="flex items-center gap-3">
               <GrainStalkSketch className="h-12 w-12 sm:h-14 sm:w-14" />
-              <h2 className="cartoon-title text-3xl leading-[0.98] sm:text-4xl md:text-5xl">
-                Ragi, Jowar &amp; Millet Bakes
+              <h2 className="font-['Luckiest_Guy'] text-3xl leading-[1.02] tracking-wide text-[#3A2418] sm:text-4xl md:text-5xl">
+                Ragi, Jowar &amp;{" "}
+                <span className="text-[#F97316]">Millet Bakes</span>
               </h2>
             </div>
 
