@@ -129,6 +129,23 @@
   );
 }
 
+.box-edge-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 5%,
+    #000 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 5%,
+    #000 90%,
+    transparent 100%
+  );
+}
+
 @keyframes marquee-left {
   from {
     transform: translateX(0);
