@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import Hero from "./Hero";
+import BiscuitShowcase from "./BiscuitShowcase";
 import PopularFlavors from "./PopularFlavors";
 import RawFlavor from "./RawFlavor";
 import MilletCookies from "./MilletCookies";
@@ -15,6 +16,7 @@ export default function LandingPage() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#FFF8EB]">
       <Hero />
+      <BiscuitShowcase />
       <PopularFlavors />
       <RawFlavor />
       <MilletCookies />
@@ -39,7 +41,7 @@ export default function LandingPage() {
             {[
               { number: "2,400+", label: "Verified Orders" },
               { number: "4.9 / 5", label: "Average Rating" },
-              { number: "16", label: "Signature Flavors" },
+              { number: "33", label: "Biscuits & Cookies" },
               { number: "100%", label: "Baked After Order" },
             ].map((stat) => (
               <div key={stat.label}>

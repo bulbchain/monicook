@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { flavors } from "../data/flavors";
+import { allProducts } from "../data/flavors";
 
 const CartContext = createContext();
 const STORAGE_KEY = "monilas_cookies_cart_v1";
@@ -37,9 +37,9 @@ export function CartProvider({ children }) {
         );
       }
 
-      const flavor = flavors.find((f) => f.id === id);
-      if (!flavor) return prev;
-      return [...prev, { ...flavor, qty: qtyToAdd }];
+      const product = allProducts.find((p) => p.id === id);
+      if (!product) return prev;
+      return [...prev, { ...product, qty: qtyToAdd }];
     });
   };
 

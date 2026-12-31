@@ -28,13 +28,14 @@ function App() {
         <div className="flex-1">
           <Routes>
             <Route path="/" element={<LandingPage />} />
-            <Route path="/products" element={<Flavors />} />
+            <Route path="/biscuits" element={<Flavors defaultType="biscuit" />} />
+            <Route path="/products" element={<Flavors defaultType="all" />} />
             <Route path="/flavors/:slug" element={<FlavorDetails />} />
-            <Route path="/flavors" element={<Flavors />} />
+            <Route path="/flavors" element={<Flavors defaultType="cookie" />} />
             <Route path="/box-builder" element={<BoxBuilder />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/checkout" element={<Checkout />} />
-            <Route path="/shop" element={<Flavors />} />
+            <Route path="/shop" element={<Flavors defaultType="all" />} />
           </Routes>
         </div>
         <Footer />

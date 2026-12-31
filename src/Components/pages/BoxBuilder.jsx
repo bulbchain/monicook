@@ -2,17 +2,24 @@ import { useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, Gift, Plus, RotateCcw, ShoppingBag, X } from "lucide-react";
 import { Link } from "react-router-dom";
-import { BOX_OPTIONS, flavors } from "../../data/flavors";
+import { allProducts, biscuits, BOX_OPTIONS, flavors } from "../../data/flavors";
 import { useCart } from "../../context/CartContext";
 import { CookieSketch, HeartCookieSketch } from "../CookieSketches";
 
 export default function BoxBuilder() {
   const { addCustomBox } = useCart();
   const [selectedBox, setSelectedBox] = useState(BOX_OPTIONS[1]); // Default Box of 6
+  const [pickerFilter, setPickerFilter] = useState("all"); // all | biscuit | cookie
   const [picked, setPicked] = useState([]);
   const [giftNote, setGiftNote] = useState("");
   const [addedFeedback, setAddedFeedback] = useState(false);
   const boxTrayRef = useRef(null);
+
+  const pickerItems = useMemo(() => {
+    if (pickerFilter === "biscuit") return biscuits;
+    if (pickerFilter === "cookie") return flavors;
+    return allProducts;
+  }, [pickerFilter]);
 
   const scrollToBox = () => {
     boxTrayRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -64,9 +71,9 @@ export default function BoxBuilder() {
       name: `Custom ${selectedBox.label}`,
       slug: "box-builder",
       price: Math.round(finalPrice),
-      size: `${selectedBox.count} Cookies · ${Math.round(selectedBox.discount * 100)}% Off`,
+      size: `${selectedBox.count} Treats · ${Math.round(selectedBox.discount * 100)}% Off`,
       category: "Custom Box",
-      image: picked[0]?.image || flavors[0].image,
+      image: picked[0]?.image || allProducts[0].image,
       color: "#FFE2B5",
       customSummary: summary,
       giftNote: giftNote.trim() || undefined,
@@ -94,9 +101,9 @@ export default function BoxBuilder() {
               <HeartCookieSketch className="hidden h-10 w-10 sm:block" />
             </div>
             <p className="mt-3 max-w-xl text-base font-medium text-[#5E4B3E]">
-              Mix and match your favorite warm-baked cookies and unlock up to{" "}
-              <span className="font-bold text-[#F97316]">20% off</span> your
-              custom gift box.
+              Mix and match healthy biscuits &amp; warm-baked cookies and unlock
+              up to <span className="font-bold text-[#F97316]">20% off</span>{" "}
+              your custom gift box.
             </p>
           </div>
 
@@ -126,17 +133,38 @@ export default function BoxBuilder() {
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1.45fr_0.9fr]">
           {/* Left: Cookie Picker Grid */}
           <section>
-            <div className="mb-4 flex items-center justify-between">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-lg font-bold text-[#2D1C14]">
-                Tap cookies to pack your box
+                Tap biscuits or cookies to pack your box
               </h2>
               <span className="text-sm font-semibold text-[#6B5A4D] tabular-nums">
                 {picked.length} / {selectedBox.count} selected
               </span>
             </div>
 
+            <div className="mb-5 flex flex-wrap gap-2">
+              {[
+                { id: "all", label: `All (${allProducts.length})` },
+                { id: "biscuit", label: `Biscuits (${biscuits.length})` },
+                { id: "cookie", label: `Cookies (${flavors.length})` },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setPickerFilter(tab.id)}
+                  className={`whitespace-nowrap rounded-full border-2 border-[#3A2418] px-3.5 py-1.5 text-xs font-bold transition ${
+                    pickerFilter === tab.id
+                      ? "bg-[#3A2418] text-[#FFF8EB]"
+                      : "bg-white text-[#3A2418] hover:bg-[#FACC15]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-              {flavors.map((cookie) => (
+              {pickerItems.map((cookie) => (
                 <motion.button
                   key={cookie.id}
                   type="button"
@@ -194,7 +222,7 @@ export default function BoxBuilder() {
                 <p className="text-xs font-medium text-[#6B5A4D]">
                   {isFull
                     ? `Box complete — ${Math.round(selectedBox.discount * 100)}% discount unlocked!`
-                    : `Pick ${emptySlots} more ${emptySlots === 1 ? "cookie" : "cookies"} to unlock savings`}
+                    : `Pick ${emptySlots} more ${emptySlots === 1 ? "treat" : "treats"} to unlock savings`}
                 </p>
               </div>
               {picked.length > 0 && (
@@ -283,7 +311,7 @@ export default function BoxBuilder() {
             {/* Pricing Breakdown */}
             <div className="mt-5 space-y-2 border-t border-[#3A2418]/15 pt-4 text-sm">
               <div className="flex justify-between">
-                <span className="text-[#5E4B3E]">Cookies total</span>
+                <span className="text-[#5E4B3E]">Items total</span>
                 <span className="font-semibold tabular-nums">
                   ₹{rawTotal.toFixed(0)}
                 </span>

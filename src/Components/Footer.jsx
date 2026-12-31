@@ -13,8 +13,9 @@ export default function Footer() {
               Monila&apos;s Cookies
             </Link>
             <p className="mt-2 max-w-xs text-sm leading-6 text-[#FFF8EB]/75">
-              Thick, wholesome cookies baked fresh only after you place your
-              order—never premade, zero artificial flavors.
+              Healthy millet &amp; classic bakery biscuits plus thick cookies,
+              baked fresh only after you place your order—zero artificial
+              flavors.
             </p>
           </div>
 
@@ -22,26 +23,34 @@ export default function Footer() {
             <h3 className="text-sm font-bold text-[#FACC15]">Shop</h3>
             <ul className="mt-3 space-y-2 text-sm text-[#FFF8EB]/80">
               <li>
+                <Link to="/biscuits" className="transition hover:text-white">
+                  All Biscuits
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/biscuits?category=Millet+Biscuits"
+                  className="transition hover:text-white"
+                >
+                  Millet Biscuits
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/biscuits?category=Maida+Biscuits"
+                  className="transition hover:text-white"
+                >
+                  Maida Biscuits
+                </Link>
+              </li>
+              <li>
                 <Link to="/flavors" className="transition hover:text-white">
                   All Cookies
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/flavors?category=Millet"
-                  className="transition hover:text-white"
-                >
-                  Millet Range
-                </Link>
-              </li>
-              <li>
                 <Link to="/box-builder" className="transition hover:text-white">
                   Build a Box
-                </Link>
-              </li>
-              <li>
-                <Link to="/cart" className="transition hover:text-white">
-                  Your Cart
                 </Link>
               </li>
             </ul>
@@ -52,10 +61,26 @@ export default function Footer() {
             <ul className="mt-3 space-y-2 text-sm text-[#FFF8EB]/80">
               <li>
                 <Link
-                  to="/flavors/sea-salt-choc-chunk"
+                  to="/flavors/nankhatai-biscuit"
                   className="transition hover:text-white"
                 >
-                  Sea Salt Chonk
+                  Nankhatai Biscuit
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/flavors/raagi-nankhatai-biscuit"
+                  className="transition hover:text-white"
+                >
+                  Raagi Nankhatai
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/flavors/jowar-cranberry-biscuit"
+                  className="transition hover:text-white"
+                >
+                  Jowar Cranberry
                 </Link>
               </li>
               <li>
@@ -64,22 +89,6 @@ export default function Footer() {
                   className="transition hover:text-white"
                 >
                   Biscoff Caramel
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/flavors/pistachio-matcha-swirl"
-                  className="transition hover:text-white"
-                >
-                  Pistachio Matcha
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/flavors/ragi-dark-choc-jaggery"
-                  className="transition hover:text-white"
-                >
-                  Ragi Dark Choc
                 </Link>
               </li>
             </ul>

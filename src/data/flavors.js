@@ -14,6 +14,12 @@ import bajraSesameImg from "../assets/images/cookie_bajra_sesame_1798565454394.j
 import ragiOatSeedImg from "../assets/images/cookie_ragi_oat_seed_1798565455737.jpg";
 import hazelnutStuffedImg from "../assets/images/cookie_hazelnut_stuffed_1798565455299.jpg";
 import pbCrunchImg from "../assets/images/cookie_pb_crunch_1798565455355.jpg";
+import biscuitNankhataiImg from "../assets/images/biscuit_nankhatai_1798731690760.jpg";
+import biscuitTuttiFruityImg from "../assets/images/biscuit_tutti_fruity_1798731692178.jpg";
+import biscuitCuminImg from "../assets/images/biscuit_cumin_jeera_1798731690151.jpg";
+import biscuitChocoButterImg from "../assets/images/biscuit_choco_butter_1798731693379.jpg";
+import biscuitRagiNankhataiImg from "../assets/images/biscuit_ragi_nankhatai_1798731692303.jpg";
+import biscuitJowarCranberryImg from "../assets/images/biscuit_jowar_cranberry_1798731692798.jpg";
 
 export const WHATSAPP_NUMBER = "918643018008";
 
@@ -372,22 +378,428 @@ export const flavors = [
     allergens: "Oats, Dairy",
     reheatTip: "Great as a morning coffee companion or pre-workout wholesome bite.",
   },
+].map((item) => ({ ...item, productType: "cookie" }));
+
+export const biscuits = [
+  // Maida Based Biscuits (10)
+  {
+    id: 101,
+    productType: "biscuit",
+    base: "Maida",
+    slug: "nankhatai-biscuit",
+    name: "Nankhatai",
+    price: 219,
+    image: biscuitNankhataiImg,
+    description:
+      "Classic melt-in-the-mouth cardamom shortbread biscuits baked golden with clarified ghee, subtle nutmeg, and crushed pistachio slivers.",
+    category: "Maida Biscuits",
+    color: "#FDEFC8",
+    badge: "Best Seller",
+    size: "250g Box",
+    eggless: true,
+    nutFree: false,
+    crispness: 4,
+    chewiness: 4,
+    sweetness: 3,
+    allergens: "Wheat, Dairy, Pistachio",
+    reheatTip: "Serve crisp at room temperature alongside hot masala chai or filter coffee.",
+  },
+  {
+    id: 102,
+    productType: "biscuit",
+    base: "Maida",
+    slug: "tutti-fruity-biscuit",
+    name: "Tutti Fruity",
+    price: 229,
+    image: biscuitTuttiFruityImg,
+    description:
+      "Bakery-style square butter biscuits studded generously with jewel-toned candied papaya bits and a warm hint of vanilla custard.",
+    category: "Maida Biscuits",
+    color: "#FFE3D8",
+    badge: "Popular",
+    size: "250g Box",
+    eggless: true,
+    nutFree: true,
+    crispness: 5,
+    chewiness: 5,
+    sweetness: 4,
+    allergens: "Wheat, Dairy",
+    reheatTip: "Keep sealed in the box to enjoy that nostalgic crunchy bakery snap for days.",
+  },
+  {
+    id: 103,
+    productType: "biscuit",
+    base: "Maida",
+    slug: "cumin-jeera-biscuit",
+    name: "Cumin",
+    price: 199,
+    image: biscuitCuminImg,
+    description:
+      "Savory-sweet golden tea biscuits flecked with dry-roasted whole cumin (jeera) seeds, flaky sea salt, and cultured butter.",
+    category: "Maida Biscuits",
+    color: "#FBF0BE",
+    badge: "Chai Favorite",
+    size: "250g Box",
+    eggless: true,
+    nutFree: true,
+    crispness: 5,
+    chewiness: 5,
+    sweetness: 2,
+    allergens: "Wheat, Dairy",
+    reheatTip: "A must-have evening companion for ginger chai or spiced black tea.",
+  },
+  {
+    id: 104,
+    productType: "biscuit",
+    base: "Maida",
+    slug: "choco-filled-butter-biscuit",
+    name: "Choco Filled Butter",
+    price: 259,
+    image: biscuitChocoButterImg,
+    description:
+      "Tender, flaky butter biscuit shells baked around a smooth, rich dark chocolate ganache center that melts gently on the tongue.",
+    category: "Maida Biscuits",
+    color: "#FFE4C4",
+    badge: "Kids' Pick",
+    size: "250g Box",
+    eggless: true,
+    nutFree: true,
+    crispness: 4,
+    chewiness: 4,
+    sweetness: 4,
+    allergens: "Wheat, Dairy, Soy",
+    reheatTip: "Warm for 10 seconds or dunk straight into cold milk for a silky chocolate bite.",
+  },
+  {
+    id: 105,
+    productType: "biscuit",
+    base: "Maida",
+    slug: "coconut-crunch-biscuit",
+    name: "Coconut",
+    price: 215,
+    image: honeyOatImg,
+    description:
+      "Fragrant desiccated coconut folded into golden butter dough for caramelized, lace-crisp edges and a delicately sweet aroma.",
+    category: "Maida Biscuits",
+    color: "#FFF0C2",
+    badge: "Classic",
+    size: "250g Box",
+    eggless: true,
+    nutFree: true,
+    crispness: 5,
+    chewiness: 5,
+    sweetness: 3,
+    allergens: "Wheat, Dairy, Coconut",
+    reheatTip: "Pairs beautifully with afternoon tea or served as a light crunch over ice cream.",
+  },
+  {
+    id: 106,
+    productType: "biscuit",
+    base: "Maida",
+    slug: "namkeen-orange-biscuit",
+    name: "Namkeen Orange",
+    price: 219,
+    image: pbCrunchImg,
+    description:
+      "Playful sweet-and-salty crisp biscuits brightened with fresh grated orange zest, warm spice, and a clean pinch of roasted salt.",
+    category: "Maida Biscuits",
+    color: "#FED7AA",
+    badge: "Zesty Pick",
+    size: "250g Box",
+    eggless: true,
+    nutFree: true,
+    crispness: 5,
+    chewiness: 5,
+    sweetness: 2,
+    allergens: "Wheat, Dairy",
+    reheatTip: "Crisp straight from the box—especially refreshing with lemon or Earl Grey tea.",
+  },
+  {
+    id: 107,
+    productType: "biscuit",
+    base: "Maida",
+    slug: "italian-slice-biscuit",
+    name: "Italian Slice",
+    price: 239,
+    image: redVelvetImg,
+    description:
+      "Twice-baked deli-style sliced biscuits with a delicate buttery crumb, lightly toasted edges, and subtle vanilla-cocoa notes.",
+    category: "Maida Biscuits",
+    color: "#FFE0EB",
+    badge: "Bakery Classic",
+    size: "250g Box",
+    eggless: true,
+    nutFree: true,
+    crispness: 5,
+    chewiness: 5,
+    sweetness: 3,
+    allergens: "Wheat, Dairy",
+    reheatTip: "Ideal for dunking into cappuccino, espresso, or warm cocoa without crumbling.",
+  },
+  {
+    id: 108,
+    productType: "biscuit",
+    base: "Maida",
+    slug: "brownie-biscuit",
+    name: "Brownie",
+    price: 249,
+    image: doubleFudgeImg,
+    description:
+      "Deep Dutch-cocoa brownie-style biscuits baked to a crisp snap outside with intense fudgy chocolate flavor in every bite.",
+    category: "Maida Biscuits",
+    color: "#F6D8B8",
+    badge: "Trending",
+    size: "250g Box",
+    eggless: true,
+    nutFree: true,
+    crispness: 4,
+    chewiness: 4,
+    sweetness: 4,
+    allergens: "Wheat, Dairy, Soy",
+    reheatTip: "Enjoy crisp right out of the box or crumble over warm milk and vanilla gelato.",
+  },
+  {
+    id: 109,
+    productType: "biscuit",
+    base: "Maida",
+    slug: "pista-maida-biscuit",
+    name: "Pista",
+    price: 269,
+    image: matchaPistachioImg,
+    description:
+      "Buttery saffron-and-cardamom bakery biscuits generously topped with toasted green pistachio flakes for a royal crunch.",
+    category: "Maida Biscuits",
+    color: "#DCF5D5",
+    badge: "Festive",
+    size: "250g Box",
+    eggless: true,
+    nutFree: false,
+    crispness: 4,
+    chewiness: 4,
+    sweetness: 3,
+    allergens: "Wheat, Dairy, Pistachio",
+    reheatTip: "A crowd-pleasing gift box biscuit—pair with saffron chai or evening coffee.",
+  },
+  {
+    id: 110,
+    productType: "biscuit",
+    base: "Maida",
+    slug: "osmania-classic-biscuit",
+    name: "Osmania",
+    price: 219,
+    image: biscoffCaramelImg,
+    description:
+      "Iconic Hyderabadi-inspired golden biscuits balancing rich salted butter sweetness with a soft-crisp, tea-dunking crumb.",
+    category: "Maida Biscuits",
+    color: "#FFE8C2",
+    badge: "Classic",
+    size: "250g Box",
+    eggless: true,
+    nutFree: true,
+    crispness: 4,
+    chewiness: 4,
+    sweetness: 2,
+    allergens: "Wheat, Dairy",
+    reheatTip: "Dip briefly in steaming Irani chai for that signature sweet-and-salty melt.",
+  },
+
+  // Millet Based Biscuits (7)
+  {
+    id: 111,
+    productType: "biscuit",
+    base: "Millet",
+    slug: "millet-almond-biscuit",
+    name: "Almond",
+    price: 269,
+    image: jowarAlmondImg,
+    description:
+      "Wholesome multi-millet flour biscuits packed with crunchy roasted almond slices, cardamom, and light unrefined sweetness.",
+    category: "Millet Biscuits",
+    color: "#EFE7D2",
+    badge: "Wholesome",
+    size: "250g Box",
+    grainNote: "Millet · Almond",
+    eggless: true,
+    nutFree: false,
+    crispness: 4,
+    chewiness: 4,
+    sweetness: 2,
+    allergens: "Dairy, Almonds",
+    reheatTip: "Crunchy straight from the box—great as a mindful mid-morning tea snack.",
+  },
+  {
+    id: 112,
+    productType: "biscuit",
+    base: "Millet",
+    slug: "choco-chip-oats-millet-biscuit",
+    name: "Choco Chip Oats",
+    price: 259,
+    image: ragiOatSeedImg,
+    description:
+      "High-fiber rolled oats and nutty millet flour baked golden with real dark chocolate chips—crispy, hearty, and zero nasties.",
+    category: "Millet Biscuits",
+    color: "#E3F3DF",
+    badge: "High Fiber",
+    size: "250g Box",
+    grainNote: "Millet · Oats",
+    eggless: true,
+    nutFree: true,
+    crispness: 4,
+    chewiness: 4,
+    sweetness: 3,
+    allergens: "Oats, Dairy, Soy",
+    reheatTip: "Fuel your morning coffee or pack a couple in lunchboxes for guilt-free crunch.",
+  },
+  {
+    id: 113,
+    productType: "biscuit",
+    base: "Millet",
+    slug: "millet-pistachio-biscuit",
+    name: "Pistachios",
+    price: 289,
+    image: matchaPistachioImg,
+    description:
+      "Nutty roasted millet biscuits studded with crunchy green pistachios and green cardamom—clean ingredients with rich bakery aroma.",
+    category: "Millet Biscuits",
+    color: "#D3F2D0",
+    badge: "Chef's Pick",
+    size: "250g Box",
+    grainNote: "Millet · Pistachio",
+    eggless: true,
+    nutFree: false,
+    crispness: 4,
+    chewiness: 4,
+    sweetness: 2,
+    allergens: "Dairy, Pistachio",
+    reheatTip: "Enjoy with green tea, saffron milk, or a slow afternoon cup of chai.",
+  },
+  {
+    id: 114,
+    productType: "biscuit",
+    base: "Millet",
+    slug: "raagi-nankhatai-biscuit",
+    name: "Raagi Nankhatai",
+    price: 259,
+    image: biscuitRagiNankhataiImg,
+    description:
+      "Stone-ground finger millet (ragi) reimagining of classic Nankhatai with fragrant ghee, cardamom, sesame, and toasted almond flakes.",
+    category: "Millet Biscuits",
+    color: "#EFE2CC",
+    badge: "Best Seller",
+    size: "250g Box",
+    grainNote: "Ragi · Cardamom",
+    eggless: true,
+    nutFree: false,
+    crispness: 4,
+    chewiness: 4,
+    sweetness: 2,
+    allergens: "Dairy, Almonds, Sesame",
+    reheatTip: "Crumbles softly on the first bite—lovely alongside warm turmeric milk or chai.",
+  },
+  {
+    id: 115,
+    productType: "biscuit",
+    base: "Millet",
+    slug: "raagi-choco-chip-biscuit",
+    name: "Raagi Choco Chip",
+    price: 265,
+    image: ragiChocImg,
+    description:
+      "Calcium-rich ragi millet biscuits lightly sweetened with natural jaggery notes and studded with bittersweet dark chocolate chips.",
+    category: "Millet Biscuits",
+    color: "#F2DEC4",
+    badge: "Kids' Favorite",
+    size: "250g Box",
+    grainNote: "Ragi · Dark Choc",
+    eggless: true,
+    nutFree: true,
+    crispness: 4,
+    chewiness: 4,
+    sweetness: 3,
+    allergens: "Dairy, Soy",
+    reheatTip: "Tasty straight from the tin or paired with chilled milk after school.",
+  },
+  {
+    id: 116,
+    productType: "biscuit",
+    base: "Millet",
+    slug: "jowar-cranberry-biscuit",
+    name: "Jowar Cranberry",
+    price: 279,
+    image: biscuitJowarCranberryImg,
+    description:
+      "Golden sorghum (jowar) flour biscuits dotted with tart ruby cranberries and toasted oats for a naturally bright, crunchy bite.",
+    category: "Millet Biscuits",
+    color: "#DFF2DC",
+    badge: "New",
+    size: "250g Box",
+    grainNote: "Jowar · Cranberry",
+    eggless: true,
+    nutFree: true,
+    crispness: 5,
+    chewiness: 5,
+    sweetness: 3,
+    allergens: "Oats, Dairy",
+    reheatTip: "Pair with black coffee or iced herbal tea to balance the tangy cranberries.",
+  },
+  {
+    id: 117,
+    productType: "biscuit",
+    base: "Millet",
+    slug: "millet-osmania-biscuit",
+    name: "Osmania",
+    price: 249,
+    image: bajraSesameImg,
+    description:
+      "Our signature sweet-and-salty Osmania tea biscuit upgraded with wholesome roasted millets, toasted sesame, and real butter.",
+    category: "Millet Biscuits",
+    color: "#F6E2A8",
+    badge: "Healthy Classic",
+    size: "250g Box",
+    grainNote: "Millet · Sea Salt",
+    eggless: true,
+    nutFree: true,
+    crispness: 4,
+    chewiness: 4,
+    sweetness: 2,
+    allergens: "Dairy, Sesame",
+    reheatTip: "Perfectly sturdy for hot chai dunking with a wholesome nutty finish.",
+  },
 ];
 
+export const allProducts = [...biscuits, ...flavors];
+
+export function getProductBySlug(slug) {
+  return allProducts.find((item) => item.slug === slug);
+}
+
+export function getRelatedProducts(currentId, limit = 3) {
+  const current = allProducts.find((item) => item.id === currentId);
+  if (!current) return allProducts.slice(0, limit);
+
+  const sameCategory = allProducts.filter(
+    (item) =>
+      item.productType === current.productType &&
+      item.category === current.category &&
+      item.id !== currentId
+  );
+  const sameType = allProducts.filter(
+    (item) =>
+      item.productType === current.productType &&
+      item.category !== current.category &&
+      item.id !== currentId
+  );
+  const rest = allProducts.filter(
+    (item) => item.productType !== current.productType && item.id !== currentId
+  );
+
+  return [...sameCategory, ...sameType, ...rest].slice(0, limit);
+}
+
 export function getFlavorBySlug(slug) {
-  return flavors.find((f) => f.slug === slug);
+  return getProductBySlug(slug);
 }
 
 export function getRelatedFlavors(currentId, limit = 4) {
-  const current = flavors.find((f) => f.id === currentId);
-  if (!current) return flavors.slice(0, limit);
-
-  const sameCategory = flavors.filter(
-    (f) => f.category === current.category && f.id !== currentId
-  );
-  const rest = flavors.filter(
-    (f) => f.category !== current.category && f.id !== currentId
-  );
-
-  return [...sameCategory, ...rest].slice(0, limit);
+  return getRelatedProducts(currentId, limit);
 }

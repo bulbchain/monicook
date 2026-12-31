@@ -2,7 +2,7 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Check, Flame, Gift, Plus, ShoppingBag } from "lucide-react";
 import { useState } from "react";
-import { getFlavorBySlug, getRelatedFlavors } from "../data/flavors";
+import { getProductBySlug, getRelatedProducts } from "../data/flavors";
 import { useCart } from "../context/CartContext";
 import ShopFlavorCard from "./shop/ShopFlavorCard";
 import { HeartCookieSketch } from "./CookieSketches";
@@ -32,22 +32,23 @@ export default function FlavorDetails() {
   const [added, setAdded] = useState(false);
   const [qty, setQty] = useState(1);
 
-  const flavor = getFlavorBySlug(slug);
-  const related = flavor ? getRelatedFlavors(flavor.id, 3) : [];
+  const flavor = getProductBySlug(slug);
+  const related = flavor ? getRelatedProducts(flavor.id, 3) : [];
+  const isBiscuit = flavor?.productType === "biscuit";
 
   if (!flavor) {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center bg-[#FFF8EB] px-6 text-center">
-        <h1 className="text-3xl font-bold text-[#2D1C14]">Cookie Not Found</h1>
+        <h1 className="text-3xl font-bold text-[#2D1C14]">Treat Not Found</h1>
         <p className="mt-3 text-[#6B5A4D]">
-          This cookie batch isn&apos;t in our oven right now.
+          This biscuit or cookie batch isn&apos;t in our oven right now.
         </p>
         <Link
-          to="/flavors"
+          to="/biscuits"
           className="mt-8 inline-flex items-center gap-2 rounded-full border-[3px] border-[#3A2418] bg-white px-6 py-3 text-sm font-bold shadow-[4px_4px_0_#3A2418] hover:bg-[#FACC15]"
         >
           <ArrowLeft size={16} />
-          Back to Cookies
+          Back to Biscuits
         </Link>
       </main>
     );
@@ -94,7 +95,19 @@ export default function FlavorDetails() {
             transition={{ delay: 0.08 }}
             className="flex flex-col"
           >
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#6B5A4D]">
+            <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#6B5A4D]">
+              {isBiscuit && flavor.base && (
+                <span
+                  className={
+                    flavor.base === "Millet"
+                      ? "text-[#2F6F3E]"
+                      : "text-[#9A5B13]"
+                  }
+                >
+                  {flavor.base} Based
+                </span>
+              )}
+              {isBiscuit && flavor.base && <span aria-hidden="true">·</span>}
               <span>{flavor.category}</span>
               <span aria-hidden="true">·</span>
               <span>{flavor.size}</span>
@@ -129,7 +142,10 @@ export default function FlavorDetails() {
 
             {/* Texture & Allergen Card */}
             <div className="mt-6 space-y-3 rounded-2xl border-2 border-[#3A2418]/20 bg-white p-5">
-              <RatingBar label="Gooey Chewiness" value={flavor.chewiness} />
+              <RatingBar
+                label={isBiscuit ? "Crispness" : "Gooey Chewiness"}
+                value={isBiscuit ? (flavor.crispness ?? flavor.chewiness) : flavor.chewiness}
+              />
               <RatingBar label="Sweetness Level" value={flavor.sweetness} />
               <p className="border-t border-[#3A2418]/10 pt-3 text-xs text-[#5E4B3E]">
                 <span className="font-bold text-[#2D1C14]">Allergens:</span>{" "}
@@ -137,7 +153,12 @@ export default function FlavorDetails() {
               </p>
               <p className="flex items-start gap-2 text-xs text-[#5E4B3E]">
                 <Flame size={14} className="mt-0.5 shrink-0 text-[#F97316]" />
-                <span>{flavor.reheatTip}</span>
+                <span>
+                  <span className="font-bold text-[#2D1C14]">
+                    {isBiscuit ? "Serving Tip: " : "Reheat Tip: "}
+                  </span>
+                  {flavor.reheatTip}
+                </span>
               </p>
               <p className="border-t border-[#3A2418]/10 pt-3 text-xs font-semibold text-[#3A2418]">
                 Baked fresh only after you order · Zero artificial flavors · No
